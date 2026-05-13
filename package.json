@@ -1,0 +1,16 @@
+{
+  "name": "olltodo-qa-playwright",
+  "version": "1.0.0",
+  "description": "Playwright API tests for Olltodo Django backend",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:report": "playwright show-report",
+    "test:postman": "newman run postman/Olltodo_API_Testing.postman_collection.json -e postman/Olltodo_Local.postman_environment.json"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "newman": "^6.2.1"
+  }
+}

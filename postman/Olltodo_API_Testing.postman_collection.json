@@ -1,0 +1,407 @@
+{
+  "info": {
+    "_postman_id": "3503eebd-2f6a-4fdd-84fe-951442518373",
+    "name": "Olltodo API Testing",
+    "description": "Postman API test collection for Olltodo Django backend. Includes documentation checks, OpenAPI schema checks, and negative tests for protected endpoints without authentication.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Documentation and schema",
+      "item": [
+        {
+          "name": "GET Swagger documentation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response is HTML', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'); });",
+                  "pm.test('Swagger page is returned', function () { pm.expect(pm.response.text()).to.include('Swagger'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/docs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "docs"
+              ]
+            },
+            "description": "QA API test for Olltodo Django Ninja backend."
+          }
+        },
+        {
+          "name": "GET OpenAPI schema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response is JSON', function () { pm.response.to.be.json; });",
+                  "const schema = pm.response.json();",
+                  "pm.test('Schema contains OpenAPI property', function () { pm.expect(schema).to.have.property('openapi'); });",
+                  "pm.test('Schema contains paths', function () { pm.expect(schema).to.have.property('paths'); });",
+                  "pm.test('Schema contains key API endpoints', function () {",
+                  "  pm.expect(schema.paths).to.have.property('/api/group/create');",
+                  "  pm.expect(schema.paths).to.have.property('/api/tasklist/{tasklist_id}');",
+                  "  pm.expect(schema.paths).to.have.property('/api/tasklist/{tasklist_id}/create/task');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/openapi.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "openapi.json"
+              ]
+            },
+            "description": "QA API test for Olltodo Django Ninja backend."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication negative tests",
+      "item": [
+        {
+          "name": "POST create group without authentication",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request is rejected without authentication', function () { pm.expect([401, 403]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/group/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "group",
+                "create"
+              ]
+            },
+            "description": "QA API test for Olltodo Django Ninja backend.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"QA Test Group\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET tasklist without authentication",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request is rejected without authentication', function () { pm.expect([401, 403]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasklist/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasklist",
+                "1"
+              ]
+            },
+            "description": "QA API test for Olltodo Django Ninja backend."
+          }
+        },
+        {
+          "name": "POST create task without authentication",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request is rejected without authentication', function () { pm.expect([401, 403]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasklist/1/create/task",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasklist",
+                "1",
+                "create",
+                "task"
+              ]
+            },
+            "description": "QA API test for Olltodo Django Ninja backend.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Unauthorized QA task\",\n  \"performer\": 1,\n  \"priority\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST create note without authentication",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request is rejected without authentication', function () { pm.expect([401, 403]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasklist/1/create/note",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasklist",
+                "1",
+                "create",
+                "note"
+              ]
+            },
+            "description": "QA API test for Olltodo Django Ninja backend.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Unauthorized QA note\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validation and routing",
+      "item": [
+        {
+          "name": "GET unknown route",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Unknown route returns 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/unknown-test-route",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "unknown-test-route"
+              ]
+            },
+            "description": "QA API test for Olltodo Django Ninja backend."
+          }
+        },
+        {
+          "name": "POST invalid create group payload",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invalid or unauthenticated request is rejected', function () { pm.expect([400, 401, 403, 422]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/group/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "group",
+                "create"
+              ]
+            },
+            "description": "QA API test for Olltodo Django Ninja backend.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST invalid create task payload",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invalid or unauthenticated request is rejected', function () { pm.expect([400, 401, 403, 422]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasklist/1/create/task",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasklist",
+                "1",
+                "create",
+                "task"
+              ]
+            },
+            "description": "QA API test for Olltodo Django Ninja backend.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Task without required fields\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
